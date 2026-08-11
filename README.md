@@ -204,14 +204,14 @@ Add the configuration to your Claude Desktop config file:
 
 **Important - Environment File Location**:
 - Replace `/absolute/path/to/mcp-proxmox` with the actual path to your installation
-- The server loads environment variables from `../../.env` relative to `index.js`
+- The server loads environment variables from `../.env` relative to `index.js`
 - **This means**: If your installation is at `/home/user/mcp-proxmox`, place `.env` at `/home/user/.env`
 - **Example directory structure**:
   ```
   /home/user/
   ├── .env                 ← Environment file goes here
   └── mcp-proxmox/
-      ├── index.js         ← Server looks for ../../.env from here
+      ├── index.js         ← Server looks for ../.env from here
       ├── package.json
       └── README.md
   ```
@@ -1396,7 +1396,7 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "pr
 
 ### Development Notes
 
-- The server loads environment variables from `../../.env` relative to `index.js`
+- The server loads environment variables from `../.env` relative to `index.js`
 - Place `.env` file in the parent directory of your `mcp-proxmox` installation
 - Use `npm run dev` for development with auto-reload on file changes
 - All API calls require a proper `.env` configuration

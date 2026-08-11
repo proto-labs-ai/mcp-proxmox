@@ -31,7 +31,11 @@ try {
     }
   }
 } catch (error) {
-  console.error('Warning: Could not load .env file:', error.message);
+  // Name the path we actually tried — the most common setup mistake is placing
+  // .env inside the repo instead of beside it, and without the absolute path the
+  // resulting "requires elevated permissions" errors look like a token-scope
+  // problem rather than a missing env file.
+  console.error(`Warning: Could not load .env file at ${envPath}:`, error.message);
 }
 
 class ProxmoxServer {
